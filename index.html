@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdom Daytrade – Diário de Trader</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- FullCalendar styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css">
+  <!-- Chart.js for rendering simple line charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- FullCalendar library -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</head>
+<body>
+  <!-- Navigation bar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <!-- Logo do Kingdom -->
+      <img src="images/logo.png" alt="Logo do Kingdom" class="logo">
+      <div class="site-title">
+        <strong>Diário</strong> <span class="highlight">Kingdom</span>
+        <div class="subtitle">Daytrade</div>
+      </div>
+    </div>
+    <nav class="navbar-middle">
+      <a href="#" class="nav-link active">Dashboard</a>
+      <a href="#" class="nav-link">Operações</a>
+      <a href="#" class="nav-link">Estatísticas</a>
+      <a href="#" class="nav-link">Relatórios</a>
+      <a href="#" class="nav-link">Calendário</a>
+    </nav>
+    <div class="navbar-right">
+      <button id="openNewOperation" class="btn-new-operation">+ Nova Operação</button>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <!-- Welcome section -->
+    <section class="welcome">
+      <h1>Bem-vindo ao <span class="highlight">Kingdom</span></h1>
+      <p>Aqui está o resumo da sua performance dos últimos 7 dias</p>
+    </section>
+
+    <!-- Summary cards -->
+    <section class="summary">
+      <div class="card">
+        <div class="card-header">Saldo Total</div>
+        <div class="card-value" id="totalBalance">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="card-header">Lucro Total</div>
+        <div class="card-value" id="totalProfit">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="card-header">Operações</div>
+        <div class="card-value" id="totalOperations">0</div>
+      </div>
+      <div class="card">
+        <div class="card-header">Taxa de Acerto</div>
+        <div class="card-value" id="accuracyRate">0%</div>
+      </div>
+    </section>
+
+    <!-- Chart section -->
+    <section class="chart-section">
+      <h2>Evolução do Saldo</h2>
+      <canvas id="balanceChart" height="200"></canvas>
+    </section>
+
+    <!-- New operation modal (hidden by default) -->
+    <div id="operationModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Registrar Nova Operação</h2>
+        <form id="operationForm">
+          <div class="form-group">
+            <label for="date">Data e hora</label>
+            <input type="datetime-local" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="market">Mercado</label>
+            <select id="market" name="market" required>
+              <option value="Forex">Forex</option>
+              <option value="B3">B3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="asset">Ativo</label>
+            <select id="asset" name="asset" required>
+              <option value="Mini Índice">Mini Índice (WIN)</option>
+              <option value="Mini Dólar">Mini Dólar (WDO)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="result">Resultado (R$)</label>
+            <input type="number" id="result" name="result" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="notes">Anotações</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Descreva sua operação"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="screenshot">Print da Operação</label>
+            <input type="file" id="screenshot" name="screenshot" accept="image/*">
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="button" class="btn" id="cancelModal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Operations list -->
+    <section class="operations-section">
+      <h2>Histórico de Operações</h2>
+      <table id="operationsTable">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Mercado</th>
+            <th>Ativo</th>
+            <th>Resultado</th>
+            <th>Anotações</th>
+            <th>Print</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows inserted dynamically via script.js -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Calendar section -->
+    <section class="calendar-section">
+      <h2>Calendário de Operações</h2>
+      <div id="calendar"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
